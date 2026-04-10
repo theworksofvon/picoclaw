@@ -1,4 +1,4 @@
-package main
+package mcpserver
 
 import (
 	"reflect"
@@ -10,10 +10,10 @@ import (
 func TestParseScopes(t *testing.T) {
 	t.Parallel()
 
-	got := parseScopes("clients_read jobs_write,invoices_write")
+	got := ParseScopes("clients_read jobs_write,invoices_write")
 	want := []string{"clients_read", "jobs_write", "invoices_write"}
 	if !reflect.DeepEqual(got, want) {
-		t.Fatalf("parseScopes() = %#v, want %#v", got, want)
+		t.Fatalf("ParseScopes() = %#v, want %#v", got, want)
 	}
 }
 
@@ -22,7 +22,7 @@ func TestLoadConfigFromEnvDefaults(t *testing.T) {
 	t.Setenv("JOBBER_API_VERSION", "")
 	t.Setenv("JOBBER_USER_AGENT", "")
 
-	cfg := loadConfigFromEnv()
+	cfg := LoadConfigFromEnv()
 	if cfg.APIBase != jobber.DefaultAPIBase {
 		t.Fatalf("APIBase = %q, want %q", cfg.APIBase, jobber.DefaultAPIBase)
 	}
@@ -46,7 +46,7 @@ func TestLoadConfigFromEnvValues(t *testing.T) {
 	t.Setenv("JOBBER_ACCESS_TOKEN", "access")
 	t.Setenv("JOBBER_REFRESH_TOKEN", "refresh")
 
-	cfg := loadConfigFromEnv()
+	cfg := LoadConfigFromEnv()
 	if cfg.APIBase != "https://example.test" {
 		t.Fatalf("APIBase = %q", cfg.APIBase)
 	}

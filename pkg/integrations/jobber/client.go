@@ -9,8 +9,6 @@ import (
 	"net/http"
 	"strings"
 	"time"
-
-	"github.com/sipeed/picoclaw/pkg/utils"
 )
 
 const (
@@ -103,7 +101,7 @@ func NewClient(cfg ClientConfig, opts ...ClientOption) (*Client, error) {
 		apiVersion = DefaultAPIVersion
 	}
 
-	httpClient, err := utils.CreateHTTPClient(cfg.Proxy, DefaultRequestTimeout)
+	httpClient, err := createHTTPClient(cfg.Proxy, DefaultRequestTimeout)
 	if err != nil {
 		return nil, fmt.Errorf("create jobber http client: %w", err)
 	}
@@ -172,7 +170,7 @@ func (c *Client) Do(ctx context.Context, accessToken string, req GraphQLRequest)
 		httpReq.Header.Set("User-Agent", c.userAgent)
 	}
 
-	httpResp, err := utils.DoRequestWithRetry(c.httpClient, httpReq)
+	httpResp, err := doRequestWithRetry(c.httpClient, httpReq)
 	if err != nil {
 		return nil, fmt.Errorf("send jobber graphql request: %w", err)
 	}

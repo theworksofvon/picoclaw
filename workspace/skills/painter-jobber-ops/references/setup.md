@@ -2,6 +2,13 @@
 
 This skill expects a standalone MCP server process rather than an in-core PicoClaw integration.
 
+The extraction boundary is intentionally narrow:
+
+- `cmd/jobber-mcp`
+- `pkg/integrations/jobber`
+
+Those folders can be moved into their own repository later with minimal PicoClaw coupling.
+
 ## Example PicoClaw MCP config
 
 Add a server entry like this to the `tools.mcp.servers` section of your PicoClaw config:
