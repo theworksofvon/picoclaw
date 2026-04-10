@@ -32,15 +32,13 @@ type Config struct {
 	Bindings  []AgentBinding  `json:"bindings,omitempty"  yaml:"-"`
 	Session   SessionConfig   `json:"session,omitempty"   yaml:"-"`
 	Channels  ChannelsConfig  `json:"channels"            yaml:"channels"`
-	// Integrations contains configuration for external business systems.
-	Integrations IntegrationsConfig `json:"integrations,omitempty" yaml:"integrations,omitempty"`
-	ModelList    SecureModelList    `json:"model_list"          yaml:"model_list"` // New model-centric provider configuration
-	Gateway      GatewayConfig      `json:"gateway"             yaml:"-"`
-	Hooks        HooksConfig        `json:"hooks,omitempty"     yaml:"-"`
-	Tools        ToolsConfig        `json:"tools"               yaml:",inline"`
-	Heartbeat    HeartbeatConfig    `json:"heartbeat"           yaml:"-"`
-	Devices      DevicesConfig      `json:"devices"             yaml:"-"`
-	Voice        VoiceConfig        `json:"voice"               yaml:"-"`
+	ModelList SecureModelList `json:"model_list"          yaml:"model_list"` // New model-centric provider configuration
+	Gateway   GatewayConfig   `json:"gateway"             yaml:"-"`
+	Hooks     HooksConfig     `json:"hooks,omitempty"     yaml:"-"`
+	Tools     ToolsConfig     `json:"tools"               yaml:",inline"`
+	Heartbeat HeartbeatConfig `json:"heartbeat"           yaml:"-"`
+	Devices   DevicesConfig   `json:"devices"             yaml:"-"`
+	Voice     VoiceConfig     `json:"voice"               yaml:"-"`
 	// BuildInfo contains build-time version information
 	BuildInfo BuildInfo `json:"build_info,omitempty" yaml:"-"`
 
@@ -612,25 +610,6 @@ type VoiceConfig struct {
 	ModelName         string `json:"model_name,omitempty"     env:"PICOCLAW_VOICE_MODEL_NAME"`
 	TTSModelName      string `json:"tts_model_name,omitempty" env:"PICOCLAW_VOICE_TTS_MODEL_NAME"`
 	EchoTranscription bool   `json:"echo_transcription"       env:"PICOCLAW_VOICE_ECHO_TRANSCRIPTION"`
-}
-
-type IntegrationsConfig struct {
-	Jobber JobberConfig `json:"jobber,omitempty" yaml:"jobber,omitempty"`
-}
-
-type JobberConfig struct {
-	Enabled bool `json:"enabled" env:"PICOCLAW_INTEGRATIONS_JOBBER_ENABLED"`
-	// APIBase is the Jobber API origin; GraphQL requests are sent to /api/graphql.
-	APIBase string `json:"api_base,omitempty" env:"PICOCLAW_INTEGRATIONS_JOBBER_API_BASE"`
-	// APIVersion maps to the required X-JOBBER-GRAPHQL-VERSION header.
-	APIVersion string `json:"api_version,omitempty" env:"PICOCLAW_INTEGRATIONS_JOBBER_API_VERSION"`
-	ClientID   string `json:"client_id,omitempty" env:"PICOCLAW_INTEGRATIONS_JOBBER_CLIENT_ID"`
-	// ClientSecret is the OAuth client secret and is also used to verify webhook signatures.
-	ClientSecret SecureString `json:"client_secret,omitzero" yaml:"client_secret,omitempty" env:"PICOCLAW_INTEGRATIONS_JOBBER_CLIENT_SECRET"`
-	RedirectURL  string       `json:"redirect_url,omitempty" env:"PICOCLAW_INTEGRATIONS_JOBBER_REDIRECT_URL"`
-	Scopes       []string     `json:"scopes,omitempty" env:"PICOCLAW_INTEGRATIONS_JOBBER_SCOPES"`
-	Proxy        string       `json:"proxy,omitempty" env:"PICOCLAW_INTEGRATIONS_JOBBER_PROXY"`
-	WebhookPath  string       `json:"webhook_path,omitempty" env:"PICOCLAW_INTEGRATIONS_JOBBER_WEBHOOK_PATH"`
 }
 
 // ModelConfig represents a model-centric provider configuration.

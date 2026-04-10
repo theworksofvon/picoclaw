@@ -7,8 +7,6 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
-
-	"github.com/sipeed/picoclaw/pkg/config"
 )
 
 func TestClientDoSetsRequiredHeaders(t *testing.T) {
@@ -38,7 +36,7 @@ func TestClientDoSetsRequiredHeaders(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client, err := NewClient(config.JobberConfig{
+	client, err := NewClient(ClientConfig{
 		APIBase:    server.URL,
 		APIVersion: "2025-04-16",
 	}, WithUserAgent("picoclaw-test"))
@@ -73,7 +71,7 @@ func TestClientDoReturnsGraphQLErrors(t *testing.T) {
 	}))
 	defer server.Close()
 
-	client, err := NewClient(config.JobberConfig{APIBase: server.URL})
+	client, err := NewClient(ClientConfig{APIBase: server.URL})
 	if err != nil {
 		t.Fatalf("NewClient: %v", err)
 	}
@@ -92,7 +90,7 @@ func TestClientDoReturnsGraphQLErrors(t *testing.T) {
 func TestAuthorizationURLIncludesScopes(t *testing.T) {
 	t.Parallel()
 
-	client, err := NewClient(config.JobberConfig{})
+	client, err := NewClient(ClientConfig{})
 	if err != nil {
 		t.Fatalf("NewClient: %v", err)
 	}

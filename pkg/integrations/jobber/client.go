@@ -10,7 +10,6 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sipeed/picoclaw/pkg/config"
 	"github.com/sipeed/picoclaw/pkg/utils"
 )
 
@@ -87,7 +86,13 @@ func WithUserAgent(userAgent string) ClientOption {
 	}
 }
 
-func NewClient(cfg config.JobberConfig, opts ...ClientOption) (*Client, error) {
+type ClientConfig struct {
+	APIBase    string
+	APIVersion string
+	Proxy      string
+}
+
+func NewClient(cfg ClientConfig, opts ...ClientOption) (*Client, error) {
 	apiBase := strings.TrimRight(strings.TrimSpace(cfg.APIBase), "/")
 	if apiBase == "" {
 		apiBase = DefaultAPIBase

@@ -455,19 +455,6 @@
     "model_name": "",
     "echo_transcription": false
   },
-  "integrations": {
-    "jobber": {
-      "enabled": false,
-      "api_base": "https://api.getjobber.com",
-      "api_version": "2025-04-16",
-      "client_id": "",
-      "client_secret": "",
-      "redirect_url": "",
-      "scopes": [],
-      "proxy": "",
-      "webhook_path": "/webhook/jobber"
-    }
-  },
   "hooks": {
     "enabled": true,
     "defaults": {
