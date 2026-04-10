@@ -149,6 +149,17 @@ func DefaultConfig() *Config {
 				AllowFrom:      FlexibleStringSlice{},
 			},
 		},
+		Integrations: IntegrationsConfig{
+			Jobber: JobberConfig{
+				Enabled:     false,
+				APIBase:     "https://api.getjobber.com",
+				APIVersion:  "2025-04-16",
+				RedirectURL: "",
+				Scopes:      []string{},
+				Proxy:       "",
+				WebhookPath: "/webhook/jobber",
+			},
+		},
 		Hooks: HooksConfig{
 			Enabled: true,
 			Defaults: HookDefaultsConfig{
